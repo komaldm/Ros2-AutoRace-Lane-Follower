@@ -18,8 +18,7 @@ deployed on a physical TurtleBot3 Burger using ROS2 Humble.**
 [Architecture](#-system-architecture) •
 [Installation](#-installation) •
 [Run](#-running-the-system) •
-[Results](#-results-and-evaluation) •
-[Videos](#-demonstration-videos)
+[Results and Videos](#-results-and-evaluation) •
 
 </div>
 
@@ -45,7 +44,6 @@ framework followed the documentation https://docs.robotis.com/docs/systems/turtl
 - Estimate lane geometry and center position.
 - Implement feedback-based steering control.
 - Improve robustness against imperfect lane observations.
-- Develop adaptive velocity control for straight and curved sections.
 - Minimize lane-center deviation while maintaining stable navigation.
 - Deploy and test the complete pipeline on a physical TurtleBot3 Burger.
 
@@ -64,8 +62,6 @@ framework followed the documentation https://docs.robotis.com/docs/systems/turtl
 | 🔄 Image Preprocessing | Compensation and perspective transformation |
 | 🎯 Lane Center Estimation | Geometric estimation of the lane center |
 | 🧭 Feedback Steering | Angular velocity control based on lane geometry |
-| ⚡ Adaptive Speed | Configurable velocity limits for different driving conditions |
-| 🛡️ Safety Monitoring | Validation of lane observations and stopping on invalid data |
 | 🤖 Physical Deployment | ROS2-based operation on a TurtleBot3 Burger |
 
 ---
@@ -327,7 +323,7 @@ ros2 launch turtlebot3_bringup robot.launch.py
 
 ### 2. Start the Camera
 
-On Terminal 3 from the remote Ubuntu PC: 
+On Terminal 2 from the remote Ubuntu PC: 
 
 ```bash
 ros2 run camera_ros camera_node \
