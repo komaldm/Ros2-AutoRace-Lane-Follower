@@ -38,6 +38,9 @@ setup(
         'console_scripts': [
             'avoid_construction = turtlebot3_autorace_mission.avoid_construction:main',
             'control_lane = turtlebot3_autorace_mission.control_lane:main',
+            'control_lane_adaptive = turtlebot3_autorace_mission.control_lane_adaptive:main',
+            'centering_audit = turtlebot3_autorace_mission.centering_audit:main',
+            'control_lane_robust = turtlebot3_autorace_mission.control_lane_robust:main',
             'mission_tunnel = turtlebot3_autorace_mission.mission_tunnel:main',
         ],
     },

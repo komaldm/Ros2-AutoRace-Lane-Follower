@@ -1,0 +1,64 @@
+{
+  "steering_assignments_match_backup": true,
+  "protected_packages": {
+    "dinov3_model": {
+      "unchanged": true,
+      "files": 83
+    },
+    "dinov2_model": {
+      "unchanged": true,
+      "files": 129
+    },
+    "dinov2_control": {
+      "unchanged": true,
+      "files": 40
+    }
+  },
+  "backup": "/home/masters/turtlebot3_ws/backups/autorace_before_speed_profiles_20261124_100837",
+  "hardware_motion_performed": false,
+  "changed_mission_files": [
+    "README_speed_control.md",
+    "package.xml",
+    "turtlebot3_autorace_mission/control_lane.py",
+    "turtlebot3_autorace_mission/lane_speed.py",
+    "test/test_lane_speed.py",
+    "test/test_speed_ros.py",
+    "launch/control_lane.launch.py"
+  ],
+  "unit_tests_passed": 23,
+  "isolated_ros_tests_passed": 2,
+  "build_passed": true,
+  "installed_launch_verified": true,
+  "defaults": {
+    "speed_profile": "original",
+    "improved_cruise_speed": 0.06,
+    "boost_removed_at_error": 100.0,
+    "acceleration": 0.03,
+    "lane_timeout": 1.0
+  },
+  "source_sha256": {
+    "README_speed_control.md": "f63b5354af5b1c32b474dde4a45df0e36108b2a986337cc5f21faae2ffc2e5cc",
+    "setup.cfg": "1d87dd09859d87b772545eb42e82925a0a17284635ded1021b97b9c5619faa51",
+    "CHANGELOG.rst": "1e41905c69acec7747b8f9e0797470b3e3f984f942e25d4c1e9298edd8e45cac",
+    "setup.py": "b744be121698727a7e37a5b8f32b0a62e1152b1bc6fef63ce66d97d296dd8f09",
+    "package.xml": "047412cc02f73451595231e1d079ed4bc13558d9f6da715fd006b81f296a621f",
+    "turtlebot3_autorace_mission/control_lane_robust.py": "df64f716d14bd5434a443c714948cd24d5380e3deb8a9fc9a46a35f0f696f241",
+    "turtlebot3_autorace_mission/control_lane.py": "664596dd5dba9253d52fd3b970a784fa0e7ee4b04414e0eb3ce24ae2b056b830",
+    "turtlebot3_autorace_mission/lane_speed.py": "0e8b869c2d4480c0264e57e56851186954c98c88cfa13a6ec0df8f0e30a72a40",
+    "turtlebot3_autorace_mission/avoid_construction.py": "5ce21c0916d92f9b78fa46c1f0ac37fb574783ad82f4981b41ce71d811d5e0fd",
+    "turtlebot3_autorace_mission/mission_tunnel.py": "a612e525bd40fe22b488d36b9fb32536c18f12010967bd4c6a1e3a12f28cfb24",
+    "turtlebot3_autorace_mission/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "turtlebot3_autorace_mission/__pycache__/control_lane_robust.cpython-310.pyc": "3b6eccce139356e4ed9d0d141883c813602bc031f9abbaf47e48d67501752aaa",
+    "turtlebot3_autorace_mission/__pycache__/__init__.cpython-310.pyc": "f56afa1374509337b16fa1a22f0e78f1725c5cf6236ee67a17bd8c656211bfe1",
+    "turtlebot3_autorace_mission/__pycache__/control_lane.cpython-310.pyc": "83f157b73a00016f52902b1d9a487b0a061b5841b4ba6277c61da75799d8845b",
+    "map/map.yaml": "2c662e8b3c5c52cdf0616b2caca9962d9ab80a81c16ce3dba426e283d5049690",
+    "map/map.pgm": "5576f979e0507444b36c88f9db781a21a72fac4b4f566c50016d3902425460ee",
+    "test/test_lane_speed.py": "7593c7223ec4646c97f649932625f106c0016139b5bf683ec1fb5d8b6d9edb84",
+    "test/test_speed_ros.py": "6c5f57b80565f63b2ab54b083f612e73d8440b11d8f42fd4e2703f9a74d4db3e",
+    "param/navigation.yaml": "91f710b4d79cc10c3b97f8b425072688c30a24c04dd5b736af8897f0607842da",
+    "resource/turtlebot3_autorace_mission": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "launch/control_lane.launch.py": "9044c079b4a9eeb98579587f62359f21750ecf9463152013852d826bb6e7231d",
+    "launch/mission_construction.launch.py": "7fb1d123568d9992fcfbc6b05bd79025cae17b2faa660469bb04afeef1f500a4",
+    "launch/mission_tunnel.launch.py": "22850e20a2973641411ba049577f1e2f954ac572075a23c0a2a506626ac9591a"
+  }
+}

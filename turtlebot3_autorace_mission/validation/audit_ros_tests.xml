@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="4.097" timestamp="2026-11-24T11:24:54.043241" hostname="CO-ROBOT07"><testcase classname="test.test_audit_ros" name="test_recorder_has_no_actuator_publishers_and_saves_distinct_errors" time="4.074" /></testsuite></testsuites>

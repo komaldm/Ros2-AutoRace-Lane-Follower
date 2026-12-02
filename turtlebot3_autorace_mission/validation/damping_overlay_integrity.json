@@ -1,0 +1,39 @@
+{
+  "backup": "/home/masters/turtlebot3_ws/backups/autorace_before_damping_overlay_20261124_105348",
+  "hardware_motion_performed": false,
+  "build_passed": true,
+  "protected_packages": {
+    "dinov3_model": {
+      "changed_existing_source_files": []
+    },
+    "dinov2_control": {
+      "changed_existing_source_files": []
+    },
+    "dinov2_model": {
+      "changed_existing_source_files": [
+        "README.md",
+        "dinov2_model/visualization.py"
+      ]
+    }
+  },
+  "weights_config_and_geometry_unchanged": true,
+  "controller_unit_passed": 55,
+  "perception_unit_passed": 69,
+  "controller_ros_passed": 4,
+  "perception_ros_passed": 1,
+  "launch_parameters_verified": {
+    "speed_profile": "fast",
+    "cruise_speed": 0.12,
+    "straight_error_limit": 100.0,
+    "lane_timeout": 1.0,
+    "turn_speed": 0.1,
+    "max_angular": 2.0,
+    "wheel_separation": 0.16,
+    "max_wheel_speed": 0.2,
+    "kp": 0.001,
+    "kd": 0.0003,
+    "derivative_filter": 0.2,
+    "max_damping": 0.15,
+    "steering_reference_speed": 0.05
+  }
+}

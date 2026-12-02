@@ -41,6 +41,7 @@ setup(
             'detect_construction_sign = turtlebot3_autorace_detect.detect_construction_sign:main',
             'detect_intersection_sign = turtlebot3_autorace_detect.detect_intersection_sign:main',
             'detect_lane = turtlebot3_autorace_detect.detect_lane:main',
+            'detect_lane_robust = turtlebot3_autorace_detect.detect_lane_robust:main',
             'detect_level_crossing = turtlebot3_autorace_detect.detect_level_crossing:main',
             'detect_level_crossing_sign = \
                 turtlebot3_autorace_detect.detect_level_crossing_sign:main',

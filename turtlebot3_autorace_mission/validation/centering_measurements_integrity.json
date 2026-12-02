@@ -1,0 +1,23 @@
+{
+  "backup": "/home/masters/turtlebot3_ws/backups/before_centering_measurements_20261124_111621",
+  "physical_tracking_fixed": false,
+  "hardware_motion_performed": false,
+  "dinov3_model_changed_existing_files": [],
+  "mission_changed_existing_files": [
+    "README_speed_control.md",
+    "setup.py"
+  ],
+  "dinov2_model_changed_existing_files": [
+    "README.md",
+    "dinov2_model/lane_node.py",
+    "dinov2_model/visualization.py",
+    "test/test_ros_integration.py",
+    "test/test_center_error_overlay.py"
+  ],
+  "driving_controller_unchanged": true,
+  "weights_roi_geometry_unchanged": true,
+  "perception_unit_passed": 75,
+  "controller_and_audit_unit_passed": 59,
+  "perception_ros_passed": 2,
+  "subscriber_only_recorder_ros_passed": 1
+}

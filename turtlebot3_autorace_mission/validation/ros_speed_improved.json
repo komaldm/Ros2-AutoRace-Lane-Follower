@@ -1,0 +1,40 @@
+{
+  "profile": "improved",
+  "domain": 174,
+  "private_prefix": "/autorace_speed_test_826380c77c5d4e8bb673596e1da507ac",
+  "cruise_speed": 0.06,
+  "turn_speed": 0.0,
+  "hardware_motion_performed": false,
+  "samples": {
+    "700": {
+      "speed": 0.03250369625210763,
+      "angular": -0.2
+    },
+    "300": {
+      "speed": 0.03250369625210763,
+      "angular": 0.2
+    },
+    "800": {
+      "speed": 0.01332085131842997,
+      "angular": -0.3
+    },
+    "200": {
+      "speed": 0.01332085131842997,
+      "angular": 0.3
+    },
+    "600": {
+      "speed": 0.026822764988432037,
+      "angular": -0.1
+    },
+    "400": {
+      "speed": 0.04182040521842191,
+      "angular": 0.1
+    }
+  },
+  "stale_lane_stopped": true,
+  "invalid_lane_stopped": true,
+  "recovered_with_ramp": true,
+  "zero_limit_stopped": true,
+  "avoidance_handover_passed": true,
+  "shutdown_zero_passed": true
+}

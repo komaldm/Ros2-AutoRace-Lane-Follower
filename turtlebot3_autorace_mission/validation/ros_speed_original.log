@@ -1,0 +1,92 @@
+[INFO] [1795514464.822549146] [control_lane]: AutoRace speed profile: original; steering gains unchanged
+[INFO] [1795514464.823634139] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514464.916343131] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514465.018826572] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514465.121852129] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514465.224200390] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514465.326780488] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514465.429457220] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514465.531925354] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514465.634775050] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514465.737088925] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514465.839639415] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514465.942326560] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514466.044653632] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514466.147494383] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514466.249805896] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514466.352431577] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514466.455347762] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514466.557839552] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514466.660724826] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514466.762968171] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514466.865338676] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514466.967630300] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514467.069840871] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514467.172558012] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514467.274717283] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514467.377164302] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514467.479971742] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514467.521625326] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514467.624119665] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514467.726432655] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514467.829208874] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514467.931906834] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514467.973598853] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514468.075831517] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514468.178170774] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514468.281143441] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514468.383364217] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514468.424565601] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514468.526999200] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514468.629800287] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514468.732802182] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514468.836183860] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514468.877784965] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514468.981042840] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514469.084107143] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514469.188249026] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514469.291520711] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514469.333185490] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514469.436632020] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514469.539166849] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514469.642380846] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514469.744829799] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514469.786450243] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514469.888988751] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514469.991463792] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514470.094287940] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514470.196766887] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514470.237940256] [control_lane]: Avoidance mode activated.
+[INFO] [1795514470.340167410] [control_lane]: Avoidance mode activated.
+[INFO] [1795514470.446078980] [control_lane]: Avoidance mode activated.
+[INFO] [1795514470.548430492] [control_lane]: Avoidance mode activated.
+[INFO] [1795514470.650582089] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514470.752901079] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514470.855860335] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514470.958653822] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514471.061924118] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514471.168822130] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514471.270816861] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514471.373232364] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514471.475605797] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514471.578024642] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514471.684977698] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514471.789889010] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514471.896616248] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514471.999157327] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514472.105743355] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514472.210727089] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514472.314665819] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514472.420248463] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514472.526333440] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514472.630887022] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514472.737807273] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514472.844568810] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514472.949158414] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514473.052373017] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514473.154985144] [control_lane]: Avoidance mode deactivated. Returning to lane following.
+[INFO] [1795514473.255741670] [control_lane]: Shutting down. cmd_vel will be 0
+[INFO] [1795514473.306397201] [control_lane]: Shutting down. cmd_vel will be 0
+[INFO] [1795514473.358173460] [control_lane]: Shutting down. cmd_vel will be 0
+[INFO] [1795514473.410112256] [control_lane]: Shutting down. cmd_vel will be 0
+[INFO] [1795514473.461974491] [control_lane]: Shutting down. cmd_vel will be 0

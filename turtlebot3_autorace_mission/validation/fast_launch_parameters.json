@@ -1,0 +1,47 @@
+[
+  {
+    "overrides": {},
+    "node_parameters": {
+      "speed_profile": "original",
+      "straight_error_limit": 100.0,
+      "lane_timeout": 1.0,
+      "turn_speed": 0.08,
+      "max_angular": 2.0,
+      "wheel_separation": 0.16,
+      "max_wheel_speed": 0.2
+    }
+  },
+  {
+    "overrides": {
+      "speed_profile": "fast"
+    },
+    "node_parameters": {
+      "speed_profile": "fast",
+      "straight_error_limit": 100.0,
+      "lane_timeout": 1.0,
+      "turn_speed": 0.08,
+      "max_angular": 2.0,
+      "wheel_separation": 0.16,
+      "max_wheel_speed": 0.2
+    }
+  },
+  {
+    "overrides": {
+      "speed_profile": "fast",
+      "cruise_speed": "0.12",
+      "turn_speed": "0.09",
+      "acceleration": "0.1"
+    },
+    "node_parameters": {
+      "speed_profile": "fast",
+      "cruise_speed": 0.12,
+      "straight_error_limit": 100.0,
+      "acceleration": 0.1,
+      "lane_timeout": 1.0,
+      "turn_speed": 0.09,
+      "max_angular": 2.0,
+      "wheel_separation": 0.16,
+      "max_wheel_speed": 0.2
+    }
+  }
+]

@@ -18,6 +18,8 @@
   <author email="junyeong4321@gmail.com">Jun</author>
   <depend>rclpy</depend>
   <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
   <depend>sensor_msgs</depend>
   <export>
     <build_type>ament_python</build_type>
