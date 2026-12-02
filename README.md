@@ -307,7 +307,7 @@ Raspberry Pi.
 
 ### 1. Connect to TurtleBot3
 
-From the remote Ubuntu PC:
+From the remote Ubuntu PC (Terminal 1):
 
 ```bash
 ssh ubuntu@192.168.0.200
@@ -316,26 +316,23 @@ ssh ubuntu@192.168.0.200
 > The address above is an example from a development setup.
 > Replace it with the current IP address of your TurtleBot3.
 >
-### 1. Launch the Turtebot3 burger with bringup. 
+### 2. Launch the Turtebot3 burger with bringup. 
+
+On Terminal 1 run:
+```bash
+export TURTLEBOT3_MODEL=burger
+ros2 launch turtlebot3_bringup robot.launch.py
+```
+
 
 ### 2. Start the Camera
 
-On the Raspberry Pi:
+On Terminal 3 from the remote Ubuntu PC: 
 
 ```bash
 ros2 run camera_ros camera_node \
   --ros-args \
   -p format:=RGB888
-```
-
-For a specified image resolution:
-
-```bash
-ros2 run camera_ros camera_node \
-  --ros-args \
-  -p format:=RGB888 \
-  -p width:=640 \
-  -p height:=480
 ```
 
 ### 3. Verify Camera Topics
@@ -369,11 +366,21 @@ calibration procedures.
 For a new camera installation, camera calibration should
 be verified before performing lane detection.
 
-> Camera calibration files are specific to the physical
-> camera configuration and should not be assumed to work
-> unchanged on another robot.
+For Intrinsic calibration:
+```bash
+$ ros2 launch turtlebot3_autorace_camera intrinsic_camera_calibration.launch.py
+```
+For Extrinsic calibration:
+```bash
+ros2 launch turtlebot3_autorace_camera extrinsic_camera_calibration.launch.py calibration_mode:=True
 
----
+-------
+
+
+**Camera Calibration Setup**
+## Calibration Setup
+
+Before the implementation of this project we did camera calibration using checkerboard of size 11x7.
 
 ## 🖼️ Image Processing
 
@@ -422,7 +429,6 @@ and estimates lane geometry.
 
 ```text
 detect_lane.py
-detect_lane_robust.py
 ```
 
 **Lane geometry topic:**
@@ -469,8 +475,6 @@ detect_lane_robust.py
 </tr>
 </table>
 
-> **Screenshots will be added after recording the final
-> experimental results.**
 
 ---
 
@@ -484,21 +488,6 @@ Before starting lane detection, ensure that:
 4. Image projection is running.
 5. The ROS2 workspace has been sourced.
 
-Launch the camera compensation and projection nodes
-using the camera-processing launch configuration
-provided in the repository.
-
-> The exact camera preprocessing launch command depends
-> on the installed package version and its launch files.
-
-### Start the Robust Lane Detector
-
-On the remote PC:
-
-```bash
-source ~/turtlebot3_ws/install/setup.bash
-
-ros2 run turtlebot3_autorace_detect detect_lane_robust
 ```
 
 ### Verify Lane Detection
@@ -513,20 +502,6 @@ Measure the lane detector publishing frequency:
 ros2 topic hz /detect/lane
 ```
 
-### Inspect Visualization Topics
-
-```bash
-ros2 topic list | grep detect
-```
-
-The project also provides lane-marker visualization topics:
-
-```text
-/detect/image_white_lane_marker
-/detect/image_yellow_lane_marker
-```
-
-These are useful for debugging the detected lane boundaries.
 
 ---
 
@@ -539,41 +514,6 @@ The project includes multiple lane-control implementations.
 ```bash
 ros2 run turtlebot3_autorace_mission control_lane
 ```
-
-### 2. Robust Lane Controller
-
-```bash
-ros2 run turtlebot3_autorace_mission control_lane_robust
-```
-
-### 3. Adaptive Lane Controller
-
-The adaptive controller provides configurable speed
-targets and additional handling of lane observations.
-
-```bash
-ros2 launch turtlebot3_autorace_mission \
-  control_lane_adaptive.launch.py \
-  dry_run:=false \
-  cruise_speed:=0.22 \
-  turn_speed:=0.22 \
-  single_boundary_speed:=0.19 \
-  partial_preview_speed:=0.22 \
-  acceleration:=0.40 \
-  straight_hold:=0.15 \
-  startup_wait:=0.30 \
-  ownership_wait:=0.20
-```
-
-**Important:** Only one lane controller should command the robot
-at a time.
-
-Use `dry_run:=true`, where supported, to inspect controller
-behavior without requesting physical driving.
-
-> The command above represents an experimental configuration,
-> not a universally safe or optimal speed configuration.
-
 ---
 
 ## 🧠 Lane Following Control Strategy
@@ -607,140 +547,15 @@ where:
 - \(K_p\) is the proportional gain.
 - \(K_d\) is the derivative gain.
 
+p align="center">
+  <img src="images/turtlebot3.jpg" width="650" alt="TurtleBot3 AutoRace">
+</p>
 The sign convention depends on the coordinate system
 and controller implementation.
 
 The implemented controllers may also use additional
 lane geometry and safety constraints.
 
-### Adaptive Velocity
-
-The controller supports different velocity targets
-for different lane conditions.
-
-| Parameter | Example Value | Description |
-|:---|---:|:---|
-| `cruise_speed` | 0.22 m/s | Straight-driving speed ceiling |
-| `turn_speed` | 0.22 m/s | Turning speed target |
-| `single_boundary_speed` | 0.19 m/s | Speed setting when one boundary is available |
-| `partial_preview_speed` | 0.22 m/s | Speed setting for partial preview |
-| `acceleration` | 0.40 m/s² | Acceleration limit |
-| `straight_hold` | 0.15 s | Controller transition setting |
-| `startup_wait` | 0.30 s | Startup discovery wait |
-| `ownership_wait` | 0.20 s | Motor ownership settling wait |
-
-These values are configurable through the adaptive
-controller's launch arguments.
-
----
-
-## 🛡️ Robustness and Safety
-
-Lane following on a physical robot requires handling
-incomplete or delayed observations.
-
-The adaptive controller reports conditions such as:
-
-```text
-STOP: invalid lane:
-insufficient current boundary evidence
-```
-
-```text
-STOP: invalid lane:
-no supported in-frame center at lookahead
-```
-
-```text
-STOP: lane gap exceeds dropout_grace
-```
-
-These messages indicate that the controller is
-rejecting insufficient lane observations or stopping
-after extended loss of valid lane information.
-
-### Safety Features
-
-- Lane observation validation.
-- Monitoring of observation freshness.
-- Handling of missing lane boundaries.
-- Configurable acceleration limiting.
-- Velocity restrictions based on lane conditions.
-- Stopping when lane information becomes unreliable.
-- Motor command ownership checks.
-
-> Safety checks should not be disabled simply to increase
-> lap speed.
-
----
-
-## ⚡ Performance Optimization
-
-An important development objective is to increase
-the robot's forward velocity while maintaining
-accurate lane following.
-
-The main optimization areas are:
-
-| Optimization Area | Objective |
-|:---|:---|
-| Straight-Line Speed | Increase forward motion while maintaining alignment |
-| Curve Handling | Reduce overshoot and lane deviation |
-| Steering Control | Improve corrective steering behavior |
-| Velocity Transitions | Avoid abrupt speed changes |
-| Perception Latency | Reduce the age of observations |
-| Lane Detection Robustness | Reduce invalid detections and dropouts |
-
-### Perception Latency
-
-The control pipeline should operate on recent camera observations.
-
-A stale lane observation can lead to delayed steering corrections.
-
-For example, at a hypothetical constant speed of 0.22 m/s:
-
-| Observation Delay | Distance Traveled |
-|:---|---:|
-| 100 ms | 2.2 cm |
-| 200 ms | 4.4 cm |
-| 300 ms | 6.6 cm |
-| 400 ms | 8.8 cm |
-
-These distances illustrate the importance of perception
-latency, especially during sharp curves.
-
-They are not measured lane-following errors.
-
-### Useful Diagnostic Commands
-
-Camera publishing frequency:
-
-```bash
-ros2 topic hz /camera/image_raw/compressed
-```
-
-Projected image frequency:
-
-```bash
-ros2 topic hz /camera/image_projected
-```
-
-Lane detection frequency:
-
-```bash
-ros2 topic hz /detect/lane
-```
-
-Velocity command frequency:
-
-```bash
-ros2 topic hz /cmd_vel
-```
-
-Topic frequencies help identify throughput bottlenecks
-but do not independently measure complete end-to-end latency.
-
----
 
 ## 📊 Results and Evaluation
 
@@ -753,29 +568,6 @@ AutoRace experiments.
 - Lane-center tracking error.
 - Ability to navigate straight and curved sections.
 - Lane detection stability.
-- Camera and detector frame rates.
-- Perception latency.
-- Average and maximum driving speed.
-- Lap completion performance.
-
-### Performance Summary
-
-| Metric | Result |
-|:---|:---|
-| Robot Platform | TurtleBot3 Burger |
-| ROS Version | ROS2 Humble |
-| Perception Method | Classical Computer Vision |
-| Lane Boundaries | Yellow and White |
-| Camera | OV5647 |
-| Straight Speed Target | Configurable |
-| Turn Speed Target | Configurable |
-| Lane-Center Error | To be measured |
-| Average FPS | To be measured |
-| Average Lap Time | To be measured |
-| Successful Laps | To be measured |
-
-> Final quantitative measurements will be added after
-> controlled experimental evaluation.
 
 ---
 
@@ -791,176 +583,7 @@ on the AutoRace track.
 
 <!-- Replace the placeholder with your actual video link. -->
 
-**Video:** Coming soon.
 
-### ↪️ Demo 2 — Sharp Turn Navigation
-
-Demonstration of lane detection and control while
-navigating curved road sections.
-
-**Video:** Coming soon.
-
-### 🟡 Demo 3 — Lane Detection Visualization
-
-Real-time visualization of the extracted yellow and
-white lane boundaries.
-
-**Video:** Coming soon.
-
-### ⚡ Demo 4 — Adaptive Velocity Control
-
-Demonstration of controller behavior under different
-lane and steering conditions.
-
-**Video:** Coming soon.
-
----
-
-## 📸 Experimental Gallery
-
-The following images will document the physical
-robot and experimental environment.
-
-<table>
-<tr>
-<td align="center" width="50%">
-
-**TurtleBot3 Burger**
-
-<img src="assets/images/turtlebot3_setup.png" width="100%" alt="TurtleBot3 Burger setup">
-
-</td>
-<td align="center" width="50%">
-
-**AutoRace Track**
-
-<img src="assets/images/autorace_track.png" width="100%" alt="AutoRace track">
-
-</td>
-</tr>
-
-<tr>
-<td align="center">
-
-**Lane Detection Output**
-
-<img src="assets/images/lane_detection_result.png" width="100%" alt="Lane detection result">
-
-</td>
-<td align="center">
-
-**Autonomous Navigation**
-
-<img src="assets/images/autonomous_navigation.png" width="100%" alt="Autonomous navigation">
-
-</td>
-</tr>
-</table>
-
-> Images will be added from actual physical experiments.
-
----
-
-## 🔧 Troubleshooting
-
-### Camera Not Detected
-
-Possible error:
-
-```text
-what(): no cameras available
-```
-
-Check whether the camera driver is detecting the sensor:
-
-```bash
-sudo dmesg | grep -i ov5647
-```
-
-An error such as:
-
-```text
-ov5647: probe of 10-0036 failed with error -121
-```
-
-indicates a camera sensor initialization or communication
-problem.
-
-Check the ribbon cable, camera connection, power supply,
-and camera configuration.
-
-### Camera Process Already Running
-
-Check for camera processes:
-
-```bash
-pgrep -af camera_node
-```
-
-Stop the camera node if necessary:
-
-```bash
-sudo pkill -f camera_node
-```
-
-Note that this only stops matching processes. It does
-not fix hardware detection failures.
-
-### No Lane Detection Messages
-
-Check whether the lane topic exists:
-
-```bash
-ros2 topic list | grep lane
-```
-
-Inspect lane detection output:
-
-```bash
-ros2 topic echo /detect/lane
-```
-
-Verify that camera preprocessing and projection
-are operating correctly.
-
-### Robot Does Not Move
-
-Inspect the velocity topic:
-
-```bash
-ros2 topic info /cmd_vel
-```
-
-Check controller activity:
-
-```bash
-ros2 node list
-```
-
-Verify that the robot base node is active and that
-the controller publishes commands to the topic
-expected by the motor interface.
-
-### High Perception Latency
-
-Check:
-
-```bash
-ros2 topic hz /camera/image_raw/compressed
-```
-
-```bash
-ros2 topic hz /camera/image_projected
-```
-
-```bash
-ros2 topic hz /detect/lane
-```
-
-Investigate frame-processing time, network transmission,
-message timestamps, and possible queue backlogs.
-
----
 
 ## 🧪 Development Workflow
 
@@ -1004,7 +627,7 @@ Potential improvements include:
 ### Part II — Self-Supervised Visual Perception
 
 Part II investigates self-supervised representation
-learning for improved visual robustness.
+learning for improved visual robustness using DinoV2 model.
 
 The objective is to explore learning-based alternatives
 to manually labeled lane datasets.
