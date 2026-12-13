@@ -208,7 +208,6 @@ The detector extracts the yellow and white road markings from the processed imag
 |:---|:---|
 | Baseline detector | `detect_lane.py` |
 | Improved detector | `detect_lane_robust.py` |
-| Lane output topic | `/detect/lane` |
 
 
 <p align="center">
