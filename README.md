@@ -177,7 +177,7 @@ Camera images are preprocessed to improve the consistency of lane-boundary detec
 </p>
 
 <p align="center">
-  <em>Comparison and Rectified image.</em>
+  <em>Compressed and Rectified image.</em>
 </p>
 
 
