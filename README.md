@@ -519,33 +519,34 @@ robot's steering and forward velocity.
 
 ### Lane Center Error
 
-The horizontal lane-center error can be expressed as:
+The horizontal lane-center error is:
 
-\[
-e = x_{\mathrm{lane}} - x_{\mathrm{reference}}
-\]
-
-where:
-
-- \(x_{\mathrm{lane}}\) is the estimated lane center.
-- \(x_{\mathrm{reference}}\) is the desired image reference.
-- \(e\) is the horizontal lane-center error.
-
-A simple proportional-derivative steering formulation is:
-
-\[
-\omega = -K_p e - K_d \frac{de}{dt}
-\]
+```text
+e = x_lane − x_reference
+```
 
 where:
 
-- \(\omega\) is the angular velocity command.
-- \(K_p\) is the proportional gain.
-- \(K_d\) is the derivative gain.
+- `x_lane` is the estimated lane center.
+- `x_reference` is the desired image reference.
+- `e` is the horizontal lane-center error.
 
-p align="center">
+A simple proportional-derivative steering law is:
+
+```text
+ω = −Kp · e − Kd · (de/dt)
+```
+
+where:
+
+- `ω` is the angular velocity command.
+- `Kp` is the proportional gain.
+- `Kd` is the derivative gain.
+
+<p align="center">
   <img src="images/turtlebot3.jpg" width="650" alt="TurtleBot3 AutoRace">
 </p>
+
 The sign convention depends on the coordinate system
 and controller implementation.
 
