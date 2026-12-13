@@ -49,7 +49,7 @@ The implementation builds on the [ROBOTIS TurtleBot3 AutoRace framework](https:/
 
 ---
 
-## Key Features
+### Key Features
 
 | Feature | Description |
 |:---|:---|
