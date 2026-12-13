@@ -156,9 +156,13 @@ Intrinsic and extrinsic camera calibration are used to improve geometric accurac
 
 <!-- IMAGE 02 — Drag and drop the checkerboard / camera calibration setup photograph below. -->
 
+<p align="center">
+  <img width="500" alt="Camera Calibration" src="https://github.com/user-attachments/assets/e07e2475-c321-4497-a256-4225718475f3" />
+</p>
 
-
-*Checkerboard-based camera calibration setup.*
+<p align="center">
+  <em>Checkerboard-based camera calibration setup.</em>
+</p>
 
 ### 2. Image compensation
 
@@ -167,19 +171,15 @@ Camera images are preprocessed to improve the consistency of lane-boundary detec
 | Component | Detail |
 |:---|:---|
 | Main file | `image_compensation.py` |
-| Output topic | `/camera/image_compensated` |
 
-<!-- IMAGE 03 — Drag and drop the raw camera image below. -->
+<p align="center">
+  <img width="900" alt="Raw and Compressed Camera Images" src="https://github.com/user-attachments/assets/e7ad52ab-37dc-4fc0-8eaa-9d6b8f4e4274" />
+</p>
 
+<p align="center">
+  <em>Comparison and Rectified image.</em>
+</p>
 
-
-*Raw camera image before preprocessing.*
-
-<!-- IMAGE 04 — Drag and drop the compensated image below. -->
-
-
-
-*Camera image after compensation.*
 
 ### 3. Perspective projection
 
@@ -190,11 +190,15 @@ A perspective transformation converts the camera view into a projected represent
 | Main file | `image_projection.py` |
 | Output topic | `/camera/image_projected` |
 
-<!-- IMAGE 05 — Drag and drop the perspective-projected image below. -->
 
+<p align="center">
+  <img width="900" alt="Raw and Compressed Camera Images" src="https://github.com/user-attachments/assets/aa059c9b-bdfd-4895-b788-ee7ee139532b" />
+</p>
 
+<p align="center">
+  <em>Extrincis calibration and Projected image </em>
+</p>
 
-*Projected camera view used for lane detection.*
 
 ### 4. Lane boundary detection
 
@@ -206,11 +210,14 @@ The detector extracts the yellow and white road markings from the processed imag
 | Improved detector | `detect_lane_robust.py` |
 | Lane output topic | `/detect/lane` |
 
-<!-- IMAGE 06 — Drag and drop the detected yellow and white lane boundaries below. -->
 
+<p align="center">
+  <img width="900" alt="Raw and Compressed Camera Images" src="https://github.com/user-attachments/assets/0cbb4424-0cd4-458c-97c0-9ef4e512c760" />
+</p>
 
-
-*Detected lane boundaries and lane estimation.*
+<p align="center">
+  <em>Detected lane boundaries and lane estimation. </em>
+</p>
 
 ---
 
@@ -234,11 +241,14 @@ where:
 | $`x_{\mathrm{ref}}(t)`$ | Desired image reference position |
 | $`e(t)`$ | Horizontal lane-center tracking error |
 
-<!-- IMAGE 07 — Drag and drop the lane-center / tracking-error illustration below. -->
 
+<p align="center">
+  <img width="700" alt="Raw and Compressed Camera Images" src="https://github.com/user-attachments/assets/6e7b25ec-3cc0-4b95-b012-5910e30bb505" />
+</p>
 
-
-*Geometric illustration of the lane center, image reference and tracking error.*
+<p align="center">
+  <em>Geometric illustration of the lane center, image reference and tracking error. </em>
+</p>
 
 ### 2. Proportional–derivative steering
 
@@ -281,12 +291,6 @@ The system is evaluated through physical TurtleBot3 AutoRace experiments. The ev
 | Perception stability | Consistency of detected lane boundaries during motion |
 
 The original project documentation does not report numerical tracking metrics or a quantitative comparison between controller variants.
-
-<!-- IMAGE 08 — Drag and drop a live lane-tracking screenshot or experimental result below. -->
-
-
-
-*Real-world lane-following experiment on the TurtleBot3 AutoRace track.*
 
 ---
 
