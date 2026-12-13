@@ -62,7 +62,7 @@ The implementation builds on the [ROBOTIS TurtleBot3 AutoRace framework](https:/
 
 ---
 
-## System Architecture
+### System Architecture
 
 The system follows a modular ROS2 perception-to-control architecture. Camera observations are processed on the remote PC, and velocity commands are sent back to the robot over Wi-Fi.
 
