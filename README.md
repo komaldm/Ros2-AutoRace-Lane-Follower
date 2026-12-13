@@ -25,7 +25,7 @@
 
 ---
 
-## Project Overview
+### Project Overview
 
 This repository presents **Part I of the TurtleBot3 AutoRace project**, focusing on autonomous lane following using classical computer vision and feedback control. The system processes onboard camera images to detect yellow and white lane boundaries, estimate the lane center, and generate motion commands for a physical TurtleBot3 Burger.
 
