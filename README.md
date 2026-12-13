@@ -148,7 +148,7 @@ turtlebot3_ws/
 
 ---
 
-## Methodology
+### Methodology
 
 ### 1. Camera calibration
 
