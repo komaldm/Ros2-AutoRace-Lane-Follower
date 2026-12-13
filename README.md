@@ -113,7 +113,7 @@ flowchart LR
 
 ---
 
-## Repository Structure
+### Repository Structure
 
 The main components follow the ROS2 package structure used by TurtleBot3 AutoRace. The tree below shows the core baseline files.
 
