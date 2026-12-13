@@ -577,7 +577,10 @@ physical TurtleBot3 Burger.
 Demonstration of the complete lane-following system
 on the AutoRace track.
 
-<!-- Replace the placeholder with your actual video link. -->
+
+
+https://github.com/user-attachments/assets/8686895a-1578-4bff-b06c-69ece5fe71d2
+
 
 
 
