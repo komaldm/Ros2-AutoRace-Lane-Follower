@@ -1,347 +1,392 @@
-<div align="center">
+<h1 align="center">🏎️ TurtleBot3 AutoRace</h1>
+<h2 align="center">Part I — Autonomous Lane Following with ROS2 Humble</h2>
+<h3 align="center">Classical Computer Vision • Feedback Control • Real-World Deployment</h3>
 
-# 🏎️ TurtleBot3 AutoRace
-## Part I — Autonomous Lane Following with ROS2 Humble
+<p align="center">
+  <img src="https://img.shields.io/badge/ROS2-Humble-22314E?style=for-the-badge&logo=ros&logoColor=white" alt="ROS2 Humble">
+  <img src="https://img.shields.io/badge/Ubuntu-Linux-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Ubuntu">
+  <img src="https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/OpenCV-Computer_Vision-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" alt="OpenCV">
+  <img src="https://img.shields.io/badge/Robot-TurtleBot3_Burger-00AEEF?style=for-the-badge" alt="TurtleBot3 Burger">
+</p>
 
-### Camera-Based Lane Detection • Adaptive Motion Control • Real-Time Robotics
+<p align="center"><b>A camera-based autonomous lane-following system developed and deployed on a physical TurtleBot3 Burger using ROS2 Humble.</b></p>
 
-![ROS2](https://img.shields.io/badge/ROS2-Humble-22314E?style=for-the-badge&logo=ros&logoColor=white)
-![Ubuntu](https://img.shields.io/badge/Ubuntu-Linux-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![OpenCV](https://img.shields.io/badge/OpenCV-Computer_Vision-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
-![Robot](https://img.shields.io/badge/Robot-TurtleBot3_Burger-00AEEF?style=for-the-badge)
-
-**A camera-based autonomous lane-following system developed and
-deployed on a physical TurtleBot3 Burger using ROS2 Humble.**
-
-[Overview](#-project-overview) •
-[Architecture](#-system-architecture) •
-[Installation](#-installation) •
-[Run](#-running-the-system) •
-[Results and Videos](#-results-and-evaluation) •
-
-</div>
+<p align="center">
+  <a href="#project-overview">Overview</a> •
+  <a href="#system-architecture">Architecture</a> •
+  <a href="#methodology">Methodology</a> •
+  <a href="#control-strategy">Control</a> •
+  <a href="#results-and-evaluation">Results</a> •
+  <a href="#demonstration-videos">Demo</a> •
+  <a href="#installation">Installation</a> •
+  <a href="#running-the-system">Run</a>
+</p>
 
 ---
 
-## 📌 Project Overview
+## Project Overview
 
-This repository presents **Part I of the TurtleBot3 AutoRace
-project**, focusing on autonomous lane following using classical
-computer vision and feedback control.
+This repository presents **Part I of the TurtleBot3 AutoRace project**, focusing on autonomous lane following using classical computer vision and feedback control. The system processes onboard camera images to detect yellow and white lane boundaries, estimate the lane center, and generate motion commands for a physical TurtleBot3 Burger.
 
-The system processes real-time camera images to detect road
-boundaries, estimate the lane center, and generate motion commands
-that enable a TurtleBot3 Burger to navigate the AutoRace track.
+The implementation builds on the [ROBOTIS TurtleBot3 AutoRace framework](https://docs.robotis.com/docs/systems/turtlebot3/autonomous_driving/) and is adapted for **ROS2 Humble**.
 
-The implementation is based on the ROBOTIS TurtleBot3 AutoRace
-framework followed the documentation https://docs.robotis.com/docs/systems/turtlebot3/autonomous_driving/ and adapted for **ROS2 Humble**.
+<!-- IMAGE 01 — Drag and drop a photograph of the physical TurtleBot3 and AutoRace track on the blank line below. -->
 
-### 🎯 Project Objectives
 
-- Develop autonomous lane following using camera-only perception.
-- Detect yellow and white lane boundaries in real time.
-- Estimate lane geometry and center position.
-- Implement feedback-based steering control.
+
+*Physical TurtleBot3 Burger and experimental AutoRace track.*
+
+### Project objectives
+
+- Detect yellow and white lane boundaries in real time using camera-only perception.
+- Estimate lane geometry and lane-center deviation.
+- Generate stable feedback-based steering commands.
 - Improve robustness against imperfect lane observations.
-- Minimize lane-center deviation while maintaining stable navigation.
-- Deploy and test the complete pipeline on a physical TurtleBot3 Burger.
+- Deploy and evaluate the complete perception-to-control pipeline on a physical robot.
 
-> **Project Scope:** This repository covers Part I, which uses
-> classical computer vision. Self-supervised deep learning is
-> explored separately in Part II.
+> **Part II:** The learning-based extension explores self-supervised lane perception with DINOv2. See [Part II — Self-Supervised Lane Following](https://github.com/komaldm/Self-Supervised-based-lane-follower-using-Dinov2-Model).
 
 ---
 
-## ✨ Key Features
+## Key Features
 
 | Feature | Description |
 |:---|:---|
-| 📷 Camera-Based Perception | Lane detection using an onboard Raspberry Pi camera |
-| 🟡 Lane Boundary Detection | Detection of yellow and white road markings |
-| 🔄 Image Preprocessing | Compensation and perspective transformation |
-| 🎯 Lane Center Estimation | Geometric estimation of the lane center |
-| 🧭 Feedback Steering | Angular velocity control based on lane geometry |
-| 🤖 Physical Deployment | ROS2-based operation on a TurtleBot3 Burger |
+| Camera-based perception | Onboard Raspberry Pi OV5647 camera |
+| Image preprocessing | Image compensation and perspective projection |
+| Lane boundary detection | Classical detection of yellow and white markings |
+| Lane geometry | Estimation of the lane center from detected boundaries |
+| Feedback control | Steering from lane-center error; robust and adaptive controller variants |
+| Physical deployment | Distributed ROS2 communication between the robot and a remote PC |
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
-The system follows a modular ROS2 architecture.
+The system follows a modular ROS2 perception-to-control architecture. Camera observations are processed on the remote PC, and velocity commands are sent back to the robot over Wi-Fi.
 
 ```mermaid
-flowchart TD
-    A["📷 Raspberry Pi Camera<br/>OV5647"] --> B["Camera ROS2 Node"]
-
-    B --> C["Image Compensation"]
-    C --> D["Perspective Projection"]
-
-    D --> E["Lane Detection<br/>Yellow + White Boundaries"]
-
-    E --> F["Lane Geometry Estimation"]
-
-    F --> G["Lane Controller"]
-
-    G --> H["Velocity Commands<br/>Linear + Angular"]
-
-    H --> I["TurtleBot3 Burger"]
-
-    I -. "Robot Motion" .-> A
-
-    style A fill:#dbeafe,stroke:#2563eb,color:#111827
-    style B fill:#dbeafe,stroke:#2563eb,color:#111827
-    style C fill:#dcfce7,stroke:#16a34a,color:#111827
-    style D fill:#dcfce7,stroke:#16a34a,color:#111827
-    style E fill:#fef9c3,stroke:#ca8a04,color:#111827
-    style F fill:#fef9c3,stroke:#ca8a04,color:#111827
-    style G fill:#fce7f3,stroke:#db2777,color:#111827
-    style H fill:#fce7f3,stroke:#db2777,color:#111827
-    style I fill:#e0e7ff,stroke:#4f46e5,color:#111827
+flowchart LR
+    A["Camera<br/>OV5647 · ROS2"] --> B["Preprocessing<br/>Compensation · Projection"]
+    B --> C["Lane Perception<br/>Boundary Detection · Lane Center"]
+    C --> D["Motion Control<br/>Linear · Angular Velocity"]
+    D --> E["TurtleBot3<br/>Burger"]
+    E -. Robot motion .-> A
+    classDef sensing fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef perception fill:#dcfce7,stroke:#16a34a,color:#111827
+    classDef motion fill:#fce7f3,stroke:#db2777,color:#111827
+    classDef robot fill:#e0e7ff,stroke:#4f46e5,color:#111827
+    class A sensing
+    class B,C perception
+    class D motion
+    class E robot
 ```
 
+### Hardware and software
 
-## 🛠️ Hardware and Software
-
-### Hardware
-
-| Component | Specification |
+| Component | Specification / purpose |
 |:---|:---|
-| Mobile Robot | TurtleBot3 Burger |
-| Onboard Computer | Raspberry Pi |
+| Mobile robot | TurtleBot3 Burger |
+| Onboard computer | Raspberry Pi |
 | Camera | Raspberry Pi Camera Module OV5647 |
-| Communication | Wi-Fi |
-| Processing Computer | Remote Ubuntu PC |
-| Robot Interface | ROS2 |
+| Processing computer | Remote Ubuntu PC |
+| Communication | Wi-Fi / ROS2 |
+| ROS distribution | Humble Hawksbill |
+| Programming language | Python |
+| Computer vision | OpenCV |
+| Numerical processing | NumPy |
+| Camera interface | `camera_ros` |
+| Build system | `colcon` |
 
-### Software
+### Distributed deployment
 
-| Software | Version / Purpose |
-|:---|:---|
-| Ubuntu | Linux operating system |
-| ROS2 | Humble Hawksbill |
-| Python | ROS2 nodes and control |
-| OpenCV | Image processing |
-| NumPy | Numerical operations |
-| camera_ros | Raspberry Pi camera interface |
-| colcon | ROS2 workspace build system |
-
-### Deployment Configuration
-
-The system uses distributed computation.
-
-```text
-           TURTLEBOT3 BURGER
-          ┌─────────────────┐
-          │ Raspberry Pi    │
-          │                 │
-          │ OV5647 Camera   │
-          │                 │
-          │ Motor Driver    │
-          └────────┬────────┘
-                   │
-                   │ Wi-Fi / ROS2
-                   │
-          ┌────────▼────────┐
-          │ Remote Ubuntu PC│
-          │                 │
-          │ Image Processing│
-          │ Lane Detection  │
-          │ Lane Controller │
-          └─────────────────┘
+```mermaid
+flowchart LR
+    A["TurtleBot3 Burger<br/>Raspberry Pi · Camera · Motors"] -->|Camera images| B["Remote Ubuntu PC<br/>Perception · Lane geometry · Control"]
+    B -->|Velocity commands| A
+    classDef robot fill:#dbeafe,stroke:#2563eb,color:#111827
+    classDef pc fill:#dcfce7,stroke:#16a34a,color:#111827
+    class A robot
+    class B pc
 ```
-
-Camera images are transmitted to the remote computer,
-where perception and lane-following control are performed.
-
-Velocity commands are then sent back to the TurtleBot3.
 
 ---
 
-## 📂 Project Structure
+## Repository Structure
 
-The main project components follow the ROS2 package structure
-used by TurtleBot3 AutoRace.
+The main components follow the ROS2 package structure used by TurtleBot3 AutoRace. The tree below shows the core baseline files.
 
 ```text
 turtlebot3_ws/
-│
 └── src/
-    │
     └── turtlebot3_autorace/
-        │
         ├── turtlebot3_autorace_camera/
-        │   │
         │   └── turtlebot3_autorace_camera/
         │       ├── image_compensation.py
         │       └── image_projection.py
-        │
         ├── turtlebot3_autorace_detect/
-        │   │
         │   └── turtlebot3_autorace_detect/
-        │       ├── detect_lane.py
-        │
+        │       └── detect_lane.py
         └── turtlebot3_autorace_mission/
-            │
             ├── turtlebot3_autorace_mission/
-            │   ├── control_lane.py
-            │
+            │   └── control_lane.py
             └── launch/
                 └── control_lane.launch.py
 ```
 
-### Main Components
-
 | File | Responsibility |
 |:---|:---|
-| `image_compensation.py` | Preprocesses camera images |
-| `image_projection.py` | Performs perspective transformation |
+| `image_compensation.py` | Camera image preprocessing |
+| `image_projection.py` | Perspective transformation |
 | `detect_lane.py` | Baseline lane detection |
 | `detect_lane_robust.py` | Improved lane detection |
 | `control_lane.py` | Baseline lane-following control |
 | `control_lane_robust.py` | Robust lane-following control |
 | `control_lane_adaptive.py` | Adaptive velocity and steering control |
-| `control_lane_adaptive.launch.py` | Launches the adaptive controller |
+| `control_lane_adaptive.launch.py` | Adaptive controller launch configuration |
 
 ---
 
-## 🚀 Installation
+## Methodology
+
+### 1. Camera calibration
+
+Intrinsic and extrinsic camera calibration are used to improve geometric accuracy before lane detection and perspective projection. The experimental calibration setup uses an **11 × 7 checkerboard**.
+
+<!-- IMAGE 02 — Drag and drop the checkerboard / camera calibration setup photograph below. -->
+
+
+
+*Checkerboard-based camera calibration setup.*
+
+### 2. Image compensation
+
+Camera images are preprocessed to improve the consistency of lane-boundary detection.
+
+| Component | Detail |
+|:---|:---|
+| Main file | `image_compensation.py` |
+| Output topic | `/camera/image_compensated` |
+
+<!-- IMAGE 03 — Drag and drop the raw camera image below. -->
+
+
+
+*Raw camera image before preprocessing.*
+
+<!-- IMAGE 04 — Drag and drop the compensated image below. -->
+
+
+
+*Camera image after compensation.*
+
+### 3. Perspective projection
+
+A perspective transformation converts the camera view into a projected representation suitable for lane analysis.
+
+| Component | Detail |
+|:---|:---|
+| Main file | `image_projection.py` |
+| Output topic | `/camera/image_projected` |
+
+<!-- IMAGE 05 — Drag and drop the perspective-projected image below. -->
+
+
+
+*Projected camera view used for lane detection.*
+
+### 4. Lane boundary detection
+
+The detector extracts the yellow and white road markings from the processed image. These boundaries provide the geometric information needed to estimate the lane center.
+
+| Component | Detail |
+|:---|:---|
+| Baseline detector | `detect_lane.py` |
+| Improved detector | `detect_lane_robust.py` |
+| Lane output topic | `/detect/lane` |
+
+<!-- IMAGE 06 — Drag and drop the detected yellow and white lane boundaries below. -->
+
+
+
+*Detected lane boundaries and lane estimation.*
+
+---
+
+## Control Strategy
+
+The lane-following controller uses the estimated lane center to generate steering commands. The following equations describe the basic feedback-control principle; individual controller variants may include additional logic and safety constraints.
+
+### 1. Lane-center tracking error
+
+The horizontal error between the estimated lane center and the desired image reference is defined as
+
+```math
+e(t) = x_{\mathrm{lane}}(t) - x_{\mathrm{ref}}(t)
+```
+
+where:
+
+| Symbol | Definition |
+|:---|:---|
+| $`x_{\mathrm{lane}}(t)`$ | Estimated lane-center position |
+| $`x_{\mathrm{ref}}(t)`$ | Desired image reference position |
+| $`e(t)`$ | Horizontal lane-center tracking error |
+
+<!-- IMAGE 07 — Drag and drop the lane-center / tracking-error illustration below. -->
+
+
+
+*Geometric illustration of the lane center, image reference and tracking error.*
+
+### 2. Proportional–derivative steering
+
+A basic proportional–derivative (PD) feedback law generates the angular velocity command:
+
+```math
+\omega(t) = -K_p e(t) - K_d \frac{\mathrm{d}e(t)}{\mathrm{d}t}
+```
+
+| Symbol | Definition |
+|:---|:---|
+| $`\omega(t)`$ | Commanded angular velocity |
+| $`K_p`$ | Proportional gain |
+| $`K_d`$ | Derivative gain |
+| $`\frac{\mathrm{d}e(t)}{\mathrm{d}t}`$ | Rate of change of the tracking error |
+
+The proportional term corrects the current deviation, while the derivative term responds to changes in the error. The steering sign convention depends on the image coordinate system and controller implementation.
+
+### 3. Controller variants
+
+| Controller | Purpose |
+|:---|:---|
+| Baseline | Basic feedback-based lane following |
+| Robust | Improved lane-following control |
+| Adaptive | Adaptive linear velocity and steering control |
+
+The controllers generate linear and angular velocity commands for the TurtleBot3. Additional lane geometry and safety constraints may be used depending on the controller variant.
+
+---
+
+## Results and Evaluation
+
+The system is evaluated through physical TurtleBot3 AutoRace experiments. The evaluation focuses on the complete perception-to-control pipeline.
+
+| Evaluation criterion | Description |
+|:---|:---|
+| Autonomous lane following | Ability to navigate the track without manual steering |
+| Lane-center tracking | Deviation from the desired lane center |
+| Straight and curved sections | Ability to follow the track geometry |
+| Perception stability | Consistency of detected lane boundaries during motion |
+
+The original project documentation does not report numerical tracking metrics or a quantitative comparison between controller variants.
+
+<!-- IMAGE 08 — Drag and drop a live lane-tracking screenshot or experimental result below. -->
+
+
+
+*Real-world lane-following experiment on the TurtleBot3 AutoRace track.*
+
+---
+
+## Demonstration Videos
+
+### Demo 1 — Complete autonomous lap
+
+Real-world demonstration of the complete camera-based perception and feedback-control pipeline on a physical TurtleBot3 Burger.
+
+https://github.com/user-attachments/assets/8686895a-1578-4bff-b06c-69ece5fe71d2
+
+<!-- OPTIONAL VIDEO — Drag and drop any additional demonstration video below, outside the comment. -->
+
+
+
+---
+
+## Installation
 
 ### 1. Prerequisites
 
-The following components are required:
-
-- Ubuntu with ROS2 Humble installed.
-- A configured TurtleBot3 Burger.
-- Raspberry Pi camera support.
+- Ubuntu with [ROS2 Humble](https://docs.ros.org/en/humble/Installation.html) installed.
+- A configured [TurtleBot3 Burger](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/) and Raspberry Pi camera support.
 - Network connectivity between the robot and remote PC.
 - ROS2 TurtleBot3 packages.
 
-ROS2 Humble installation instructions:
+### 2. Create and clone the workspace
 
-https://docs.ros.org/en/humble/Installation.html
-
-TurtleBot3 documentation:
-
-https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/
-
-### 2. Create the ROS2 Workspace
-
-On the remote Ubuntu computer:
+On the remote Ubuntu PC:
 
 ```bash
 mkdir -p ~/turtlebot3_ws/src
 cd ~/turtlebot3_ws/src
+git clone https://github.com/komaldm/Ros2-AutoRace-Lane-Follower.git
 ```
 
-Clone this repository:
-
-```bash
-git clone <YOUR_REPOSITORY_URL>
-```
-
-> Replace `<YOUR_REPOSITORY_URL>` with the actual GitHub
-> repository URL.
-
-### 3. Install Dependencies
-
-Source ROS2:
+### 3. Install dependencies
 
 ```bash
 source /opt/ros/humble/setup.bash
-```
-
-Install the available ROS2 package dependencies:
-
-```bash
 cd ~/turtlebot3_ws
-
-rosdep install \
-  --from-paths src \
-  --ignore-src \
-  -r -y
+rosdep install --from-paths src --ignore-src -r -y
 ```
 
 If OpenCV or NumPy is not already installed:
 
 ```bash
 sudo apt update
-
-sudo apt install \
-  python3-opencv \
-  python3-numpy
+sudo apt install python3-opencv python3-numpy
 ```
 
-### 4. Build the Workspace
+### 4. Build and source the workspace
 
 ```bash
 cd ~/turtlebot3_ws
-
 colcon build --symlink-install
+source install/setup.bash
 ```
 
-Source the workspace:
+Optionally, source the workspace automatically in new terminals:
 
 ```bash
-source ~/turtlebot3_ws/install/setup.bash
-```
-
-Optionally add the workspace setup to `.bashrc`:
-
-```bash
-echo "source ~/turtlebot3_ws/install/setup.bash" >> ~/.bashrc
+echo 'source ~/turtlebot3_ws/install/setup.bash' >> ~/.bashrc
 ```
 
 ---
 
-## 📷 Camera Setup
+## Running the System
 
-The project uses the Raspberry Pi OV5647 camera.
+Use separate terminals for the robot bringup, camera, perception and controller. Source the ROS2 environment and the relevant workspace in each terminal before launching nodes.
 
-Camera initialization is performed on the TurtleBot3
-Raspberry Pi.
+### 1. Connect to the robot and launch bringup
 
-### 1. Connect to TurtleBot3
-
-From the remote Ubuntu PC (Terminal 1):
+From the remote Ubuntu PC:
 
 ```bash
 ssh ubuntu@192.168.0.200
 ```
 
-> The address above is an example from a development setup.
-> Replace it with the current IP address of your TurtleBot3.
->
-### 2. Launch the Turtebot3 burger with bringup. 
+Replace the example IP address with the current IP address of your TurtleBot3. On the robot:
 
-On Terminal 1 run:
 ```bash
 export TURTLEBOT3_MODEL=burger
 ros2 launch turtlebot3_bringup robot.launch.py
 ```
 
+### 2. Start the camera
 
-### 2. Start the Camera
-
-On Terminal 2 from the remote Ubuntu PC: 
+In a separate terminal on the machine connected to the physical camera (normally the robot's Raspberry Pi):
 
 ```bash
-ros2 run camera_ros camera_node \
-  --ros-args \
-  -p format:=RGB888
+ros2 run camera_ros camera_node --ros-args -p format:=RGB888
 ```
 
-### 3. Verify Camera Topics
+### 3. Verify the camera topics
 
 On the remote Ubuntu PC:
 
 ```bash
 ros2 topic list | grep camera
-```
-
-Check the image stream:
-
-```bash
 ros2 topic hz /camera/image_raw
 ```
 
@@ -351,333 +396,78 @@ For compressed images:
 ros2 topic hz /camera/image_raw/compressed
 ```
 
-### 4. Camera Calibration
+### 4. Camera calibration
 
-Camera calibration is important for geometric accuracy,
-particularly when perspective transformation is used.
+Verify the calibration for a new camera installation before performing lane detection.
 
-The project includes intrinsic and extrinsic camera
-calibration procedures.
+**Intrinsic calibration**
 
-For a new camera installation, camera calibration should
-be verified before performing lane detection.
-
-For Intrinsic calibration:
 ```bash
-$ ros2 launch turtlebot3_autorace_camera intrinsic_camera_calibration.launch.py
+ros2 launch turtlebot3_autorace_camera intrinsic_camera_calibration.launch.py
 ```
-For Extrinsic calibration:
+
+**Extrinsic calibration**
+
 ```bash
 ros2 launch turtlebot3_autorace_camera extrinsic_camera_calibration.launch.py calibration_mode:=True
-
--------
-
-
-**Camera Calibration Setup**
-## Calibration Setup
-
-Before the implementation of this project we did camera calibration using checkerboard of size 11x7.
-
-## 🖼️ Image Processing
-
-### Stage 1 — Image Compensation
-
-The camera images are preprocessed to improve the
-consistency of lane-boundary detection.
-
-**Main file:**
-
-```text
-image_compensation.py
 ```
 
-**Image topic:**
+### 5. Lane detection
 
-```text
-/camera/image_compensated
-```
+Before starting the lane detector, ensure that camera images are being published, image compensation and projection are running, and the workspace is sourced.
 
-### Stage 2 — Perspective Projection
+<!-- Add the exact image compensation, projection and lane detection launch commands here. They are not specified in the original README. -->
 
-Perspective transformation converts the camera view
-into a projected representation suitable for lane analysis.
-
-**Main file:**
-
-```text
-image_projection.py
-```
-
-**Image topic:**
-
-```text
-/camera/image_projected
-```
-
-### Stage 3 — Lane Detection
-
-Lane boundaries are extracted from the processed image.
-
-The detector identifies the yellow and white markings
-and estimates lane geometry.
-
-**Main files:**
-
-```text
-detect_lane.py
-```
-
-**Lane geometry topic:**
-
-```text
-/detect/lane
-```
-
-### Processing Visualization
-
-<table>
-<tr>
-<td align="center" width="50%">
-
-**1. Raw Camera Image**
-
-<img src="assets/images/raw_camera.png" width="100%" alt="Raw camera image">
-
-</td>
-<td align="center" width="50%">
-
-**2. Compensated Image**
-
-<img src="assets/images/compensated.png" width="100%" alt="Compensated image">
-
-</td>
-</tr>
-
-<tr>
-<td align="center">
-
-**3. Perspective Projection**
-
-<img src="assets/images/projected.png" width="100%" alt="Projected camera image">
-
-</td>
-<td align="center">
-
-**4. Lane Detection**
-
-<img src="assets/images/lane_detection.png" width="100%" alt="Detected lane boundaries">
-
-</td>
-</tr>
-</table>
-
-
----
-
-## 🟡 Running Lane Detection
-
-Before starting lane detection, ensure that:
-
-1. The TurtleBot3 is powered on.
-2. Camera images are being published.
-3. Image compensation is running.
-4. Image projection is running.
-5. The ROS2 workspace has been sourced.
-
-```
-
-### Verify Lane Detection
+Verify the lane output and publishing frequency:
 
 ```bash
 ros2 topic echo /detect/lane
 ```
 
-Measure the lane detector publishing frequency:
-
 ```bash
 ros2 topic hz /detect/lane
 ```
 
+### 6. Start the baseline lane controller
 
----
-
-## 🎮 Lane Following Control
-
-The project includes multiple lane-control implementations.
-
-### 1. Baseline Lane Controller
+After verifying valid lane observations and ensuring the track is clear, run:
 
 ```bash
 ros2 run turtlebot3_autorace_mission control_lane
 ```
----
-
-## 🧠 Lane Following Control Strategy
-
-The controller uses lane geometry to determine the
-robot's steering and forward velocity.
-
-### Lane Center Error
-
-The horizontal lane-center error is:
-
-```text
-e = x_lane − x_reference
-```
-
-where:
-
-- `x_lane` is the estimated lane center.
-- `x_reference` is the desired image reference.
-- `e` is the horizontal lane-center error.
-
-A simple proportional-derivative steering law is:
-
-```text
-ω = −Kp · e − Kd · (de/dt)
-```
-
-where:
-
-- `ω` is the angular velocity command.
-- `Kp` is the proportional gain.
-- `Kd` is the derivative gain.
-
-<p align="center">
-  <img src="images/turtlebot3.jpg" width="650" alt="TurtleBot3 AutoRace">
-</p>
-
-The sign convention depends on the coordinate system
-and controller implementation.
-
-The implemented controllers may also use additional
-lane geometry and safety constraints.
-
-
-## 📊 Results and Evaluation
-
-The project is evaluated using physical TurtleBot3
-AutoRace experiments.
-
-### Evaluation Criteria
-
-- Successful lane following.
-- Lane-center tracking error.
-- Ability to navigate straight and curved sections.
-- Lane detection stability.
 
 ---
 
-## 🎬 Demonstration Videos
+## Limitations and Future Work
 
-This section will contain recordings from the
-physical TurtleBot3 Burger.
-
-### 🏁 Demo 1 — Complete Autonomous Lap
-
-Demonstration of the complete lane-following system
-on the AutoRace track.
-
-
-
-https://github.com/user-attachments/assets/8686895a-1578-4bff-b06c-69ece5fe71d2
-
-
-
-
-## 🧪 Development Workflow
-
-The project follows an iterative development process.
-
-```mermaid
-flowchart LR
-    A["Camera Setup"] --> B["Camera Calibration"]
-    B --> C["Image Preprocessing"]
-    C --> D["Lane Detection"]
-    D --> E["Lane Control"]
-    E --> F["Physical Testing"]
-    F --> G["Performance Analysis"]
-    G --> H["Parameter Refinement"]
-    H --> F
-
-    style A fill:#dbeafe,stroke:#2563eb,color:#111827
-    style B fill:#dbeafe,stroke:#2563eb,color:#111827
-    style C fill:#dcfce7,stroke:#16a34a,color:#111827
-    style D fill:#fef9c3,stroke:#ca8a04,color:#111827
-    style E fill:#fce7f3,stroke:#db2777,color:#111827
-    style F fill:#e0e7ff,stroke:#4f46e5,color:#111827
-    style G fill:#e0e7ff,stroke:#4f46e5,color:#111827
-    style H fill:#e0e7ff,stroke:#4f46e5,color:#111827
-```
-
----
-
-## 🔮 Future Improvements
-
-Potential improvements include:
-
-- More reliable lane detection under challenging lighting.
-- Reduced image-processing latency.
-- Curvature-aware velocity planning.
-- Improved sharp-turn anticipation.
-- Systematic controller parameter optimization.
-- Quantitative evaluation of tracking accuracy.
-- Comparison with learning-based perception methods.
+- Improve lane detection under challenging lighting conditions.
+- Reduce image-processing latency.
+- Develop curvature-aware velocity planning and improve sharp-turn anticipation.
+- Perform systematic controller parameter optimization.
+- Quantify tracking accuracy and compare controller variants.
+- Compare classical perception with learning-based alternatives.
 
 ### Part II — Self-Supervised Visual Perception
 
-Part II investigates self-supervised representation
-learning for improved visual robustness using DinoV2 model.
+Part II investigates self-supervised visual representation learning using DINOv2 as an alternative to classical lane detection and manually labeled training datasets.
 
-The objective is to explore learning-based alternatives
-to manually labeled lane datasets.
-
-Part II is developed separately from the classical
-computer-vision implementation documented here.
+**[Explore Part II — Self-Supervised Lane Following with DINOv2](https://github.com/komaldm/Self-Supervised-based-lane-follower-using-Dinov2-Model)**
 
 ---
 
-## 📚 References
+## References
 
-1. **ROBOTIS — TurtleBot3 AutoRace**
+1. [ROBOTIS — TurtleBot3 AutoRace](https://emanual.robotis.com/docs/en/platform/turtlebot3/autonomous_driving/)
+2. [ROBOTIS — TurtleBot3 Documentation](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/)
+3. [ROS2 Humble Documentation](https://docs.ros.org/en/humble/)
+4. [OpenCV Documentation](https://docs.opencv.org/4.x/)
+5. [ROS2 Quality of Service](https://docs.ros.org/en/humble/Concepts/Intermediate/About-Quality-of-Service-Settings.html)
 
-   https://emanual.robotis.com/docs/en/platform/turtlebot3/autonomous_driving/
+## Acknowledgments
 
-2. **ROBOTIS — TurtleBot3 Documentation**
-
-   https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/
-
-3. **ROS2 Humble Documentation**
-
-   https://docs.ros.org/en/humble/
-
-4. **OpenCV Documentation**
-
-   https://docs.opencv.org/4.x/
-
-5. **ROS2 Quality of Service**
-
-   https://docs.ros.org/en/humble/Concepts/Intermediate/About-Quality-of-Service-Settings.html
+This project builds on the ROBOTIS TurtleBot3 AutoRace framework and the open-source ROS2 robotics ecosystem. The implementation has been adapted and extended for autonomous lane-following experiments on a physical TurtleBot3 Burger.
 
 ---
 
-## 📄 Acknowledgments
-
-This project builds on the ROBOTIS TurtleBot3 AutoRace
-framework and the open-source ROS2 robotics ecosystem.
-
-The implementation has been adapted and extended for
-experimentation with autonomous lane following on a
-physical TurtleBot3 Burger.
-
----
-
-<div align="center">
-
-### 🏎️ TurtleBot3 AutoRace — Part I
-
-**Autonomous Lane Following | ROS2 Humble | Computer Vision**
-
-*From camera perception to autonomous robot navigation.*
-
-</div>
+<p align="center"><b>🏎️ TurtleBot3 AutoRace — Part I</b></p>
+<p align="center"><i>From camera perception to autonomous robot navigation.</i></p>
